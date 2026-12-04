@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Drift — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+  <!-- Top HUD bar: resources, hull, clock, charter progress -->
+  <header id="hud-top">
+    <div class="hud-brand">AURELIA DRIFT <span class="hud-sub">· SURVEY SHIP KESTREL</span></div>
+    <div class="hud-group">
+      <label>FUEL</label>
+      <div class="bar"><div id="fuel-fill" class="bar-fill"></div></div>
+      <span id="fuel-text" class="bar-text">100 / 100</span>
+    </div>
+    <div class="hud-group">
+      <label>HULL</label>
+      <div class="bar"><div id="hull-fill" class="bar-fill hull"></div></div>
+      <span id="hull-text" class="bar-text">100%</span>
+    </div>
+    <div class="hud-stat"><label>CREDITS</label><span id="hud-credits">40 CR</span></div>
+    <div class="hud-stat"><label>ORE</label><span id="hud-ore">0</span></div>
+    <div class="hud-stat"><label>RARE</label><span id="hud-rare">0</span></div>
+    <div class="hud-stat"><label>DATA</label><span id="hud-data">0</span></div>
+    <div class="hud-stat"><label>CHARTED</label><span id="hud-charted">0 / 12</span></div>
+    <div class="hud-stat"><label>SCORE</label><span id="hud-score">0</span></div>
+    <div class="hud-stat"><label>TIME</label><span id="hud-clock">12:00</span></div>
+  </header>
+
+  <!-- Objective line -->
+  <div id="hud-objective">Chart the Reach — scan every world and signal.</div>
+
+  <!-- Discovery log -->
+  <aside id="log-panel">
+    <div id="log-header">DISCOVERY LOG <span id="log-count">0</span></div>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <!-- Centre prompt -->
+  <div id="prompt"></div>
+  <div id="toast"></div>
+
+  <!-- Bottom controls hint -->
+  <footer id="hud-bottom">
+    <span><b>WASD / ←↑↓→</b> thrust</span>
+    <span><b>SHIFT</b> boost</span>
+    <span><b>E</b> scan</span>
+    <span><b>SPACE</b> hold to survey</span>
+    <span><b>CLICK</b> fly to / scan</span>
+    <span><b>P</b> pause</span>
+    <span><b>M</b> mute</span>
+  </footer>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>AURELIA DRIFT</h1>
+      <p class="tagline">Chart the Reach. Sell what you find. Bring it home.</p>
+      <p class="brief">Pilot the survey ship <b>Kestrel</b> across the Aurelia Reach. Scan 9 worlds and 3 deep-space
+      signals, survey planets for ore, fuel ice and data, dodge the asteroid belt — and earn
+      <b>300 credits</b> before your 12-minute mission window closes. Then dock at
+      <b>Helios Gate</b> to complete the charter.</p>
+      <ul class="howto">
+        <li><b>WASD / arrows</b> — thrust (fuel burns, drift is real)</li>
+        <li><b>SHIFT</b> — boost, at triple fuel burn</li>
+        <li><b>E</b> or <b>click a world</b> — scan it and chart it</li>
+        <li><b>Hold SPACE</b> near a planet, flying slow — survey it for cargo</li>
+        <li><b>Click empty space</b> — autopilot flies you there</li>
+        <li><b>Dock at a station</b> — sell cargo, refuel, and finish the charter at home</li>
+      </ul>
+      <p class="launch">Press <b>ENTER</b> or click to launch</p>
+    </div>
+  </section>
+
+  <!-- Win screen -->
+  <section id="win-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 class="win">CHARTER COMPLETE</h1>
+      <p class="tagline">The Reach is mapped. The purse is full. The Kestrel comes home.</p>
+      <p id="win-stats" class="stats"></p>
+      <p class="launch">Press <b>R</b> to fly again</p>
+    </div>
+  </section>
+
+  <!-- Lose screen -->
+  <section id="lose-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="lose-title" class="lose">MISSION FAILED</h1>
+      <p class="tagline">The Reach keeps its secrets — this time.</p>
+      <p id="lose-stats" class="stats"></p>
+      <p class="launch">Press <b>R</b> to try again</p>
+    </div>
+  </section>
+
+  <!-- Pause screen -->
+  <section id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <p class="tagline">The Reach waits.</p>
+      <p class="launch">Press <b>P</b> to resume</p>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
